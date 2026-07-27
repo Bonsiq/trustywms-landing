@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustyWMS — WMS для фулфилмента: FBS, FBO, возвраты, Честный Знак</title>
+<meta name="description" content="TrustyWMS — система управления фулфилмент-складом: WB и Ozon из одного остатка, возвраты как отдельный контур, хаб Честного Знака, ТСД без обучения, аналитика выработки.">
+<style>
+:root{
+  --bg:#0E1420; --ink:#EAF2FB; --mut:#9FB0C6;
+  --ac:#22D3EE; --ac2:#5EEAD4;
+  --ok:#34D399; --warn:#FBBF24; --bad:#F87171;
+  --glass:rgba(255,255,255,.065); --gb:rgba(255,255,255,.13); --line:rgba(255,255,255,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,'Segoe UI',Roboto,sans-serif;
+  background-image:radial-gradient(900px 500px at 85% -5%,rgba(34,211,238,.13),transparent),
+                   radial-gradient(700px 500px at -10% 30%,rgba(94,234,212,.08),transparent),
+                   radial-gradient(800px 600px at 50% 110%,rgba(34,211,238,.06),transparent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.glass{background:var(--glass);border:1px solid var(--gb);border-radius:18px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+header{position:sticky;top:0;z-index:10;background:rgba(14,20,32,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;padding:16px 22px;max-width:1080px;margin:0 auto}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.logo em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a{color:var(--mut);text-decoration:none;font-size:14px}
+.nav a:hover{color:var(--ink)}
+.sp{flex:1}
+.btn{display:inline-block;padding:12px 22px;border-radius:13px;font-weight:700;font-size:15px;text-decoration:none;
+  color:#062028;background:linear-gradient(90deg,var(--ac),var(--ac2));border:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gb)}
+.hero{padding:88px 0 60px;text-align:center}
+.hero h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;letter-spacing:-.03em;font-weight:800;max-width:840px;margin:0 auto}
+.hero h1 b{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:640px;margin:22px auto 0;font-size:18px}
+.cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pillrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.pill{font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--gb);color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:56px 0}
+.num{padding:24px;text-align:center}
+.num .v{font-size:34px;font-weight:800;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.num .l{color:var(--mut);font-size:13.5px;margin-top:6px}
+h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;margin:70px 0 10px;text-align:center}
+.sub{color:var(--mut);text-align:center;max-width:620px;margin:0 auto 36px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.feat{padding:24px}
+.feat .ico{font-size:26px}
+.feat h3{font-size:17.5px;margin:10px 0 6px}
+.feat p{color:var(--mut);font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;counter-reset:step}
+.step{padding:24px;position:relative}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:18px;right:20px;
+  font-size:42px;font-weight:800;color:rgba(255,255,255,.07)}
+.step h3{font-size:16.5px;margin-bottom:6px}
+.step p{color:var(--mut);font-size:14px}
+.for{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.cta2{margin:80px 0;padding:46px 30px;text-align:center}
+.cta2 h2{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0 40px;color:var(--mut);font-size:13.5px;text-align:center}
+footer a{color:var(--mut)}
+@media(max-width:640px){.hero{padding:56px 0 36px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo">Trusty<em>WMS</em></div>
+    <a href="#feats">Возможности</a>
+    <a href="#how">Как работает</a>
+    <a href="#ff">Фулфилменту</a>
+    <div class="sp"></div>
+    <a class="btn ghost" href="https://app.trustywms.ru" style="padding:9px 16px;font-size:14px">Вход</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>WMS для фулфилмента, которая <b>не боится возвратов</b></h1>
+    <p>FBS и FBO на WB и Ozon из одного остатка, возвраты отдельным контуром до отгрузки,
+       хаб Честного Знака и ТСД, к которому не нужна инструкция.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:hello@trustywms.ru?subject=Демо TrustyWMS">Запросить демо</a>
+      <a class="btn ghost" href="#feats">Смотреть возможности</a>
+    </div>
+    <div class="pillrow">
+      <span class="pill">Wildberries + Ozon по API</span>
+      <span class="pill">Честный Знак</span>
+      <span class="pill">Мультиарендность</span>
+      <span class="pill">Яндекс Облако · HA</span>
+    </div>
+  </section>
+
+  <div class="nums">
+    <div class="num glass"><div class="v">500+</div><div class="l">FBS-заказов в день на одном столе упаковки</div></div>
+    <div class="num glass"><div class="v">100%</div><div class="l">товара в тарах с адресами — ничего обезличенного</div></div>
+    <div class="num glass"><div class="v">2</div><div class="l">площадки из одного остатка, инвариант защищает от овеpселла</div></div>
+    <div class="num glass"><div class="v">0</div><div class="l">простоев: полный HA — две зоны, две ВМ, кластер БД</div></div>
+  </div>
+
+  <h2 id="feats">Возможности</h2>
+  <p class="sub">Система выросла из живого фулфилмент-склада — в ней есть то, что реальный склад делает каждый день.</p>
+  <div class="feats">
+    <div class="feat glass"><div class="ico">📦</div><h3>FBS + FBO из одного остатка</h3>
+      <p>Клиент сам распределяет сток между WB и Ozon, система пушит остатки на обе площадки и держит инвариант: продать больше, чем лежит на складе, нельзя.</p></div>
+    <div class="feat glass"><div class="ico">↩️</div><h3>Возвраты — отдельный контур</h3>
+      <p>Заявка дня по дате выдачи, палеты по категориям, возвратный сток никогда не смешивается с новым. Возвраты — половина склада? Мы в курсе.</p></div>
+    <div class="feat glass"><div class="ico">🔖</div><h3>Хаб Честного Знака</h3>
+      <p>PDF-файлы этикеток 58×40 на карточку с размерностью, пары «стикер МП → ЧЗ» на сборке, контроль дублей, возвратные ЧЗ с пометками.</p></div>
+    <div class="feat glass"><div class="ico">📱</div><h3>ТСД без обучения</h3>
+      <p>Экраны под 4-дюймовый терминал: один скан — одно действие. Приёмка с ЧЗ-парами, волновая сборка «наклеить сразу», брак по правилу «1 шт = 1 фото».</p></div>
+    <div class="feat glass"><div class="ico">🏢</div><h3>Мультиарендность для ФФ</h3>
+      <p>Каждый товар, тара и операция принадлежат организации. Клиент видит только своё: остатки, заказы, заявки, отчёты — и сам подаёт заявки на работы.</p></div>
+    <div class="feat glass"><div class="ico">📊</div><h3>Слепая инвентаризация и выработка</h3>
+      <p>Пересчёт без подсказок, корректировки через начальника, а журнал выработки заполняется сам — из операций, которые склад и так делает сканером.</p></div>
+  </div>
+
+  <h2 id="how">Как это работает</h2>
+  <p class="sub">Три шага от коробок у ворот до отгрузки волнами.</p>
+  <div class="steps">
+    <div class="step glass"><h3>Подключите кабинеты</h3>
+      <p>WB и Ozon по API-ключу: карточки, кластеры и склады подтягиваются автоматически и обновляются в фоне.</p></div>
+    <div class="step glass"><h3>Примите товар</h3>
+      <p>Выгрузка по ШК, приёмка в тары со сканером, расхождения — через одобрение кладовщика, размещение по маршруту обхода.</p></div>
+    <div class="step glass"><h3>Отгружайте</h3>
+      <p>FBS-волны со стикером в момент забора, FBO-короба с отчётом по шаблону площадки, возвратные поставки строго попалетно.</p></div>
+  </div>
+
+  <h2 id="ff">Фулфилмент-операторам</h2>
+  <p class="sub">TrustyWMS создавалась оператором фулфилмента для себя — и становится продуктом по подписке.</p>
+  <div class="for">
+    <div class="feat glass"><div class="ico">🧾</div><h3>Биллинг по литражу</h3>
+      <p>Объём считается из карточки, хранение и операции тарифицируются по литражу и палето-местам, индивидуальные прайсы для клиентов.</p></div>
+    <div class="feat glass"><div class="ico">🕐</div><h3>Табель и планировщик</h3>
+      <p>Смены с переработками на подтверждении, задачи и заявки на работу от клиентов, простои с причинами — на виду у начальника.</p></div>
+    <div class="feat glass"><div class="ico">🔔</div><h3>Telegram-уведомления</h3>
+      <p>Расхождения, одобрения, переработки и заканчивающиеся расходники прилетают сразу — в системе и в мессенджере.</p></div>
+  </div>
+
+  <div class="cta2 glass">
+    <h2>Посмотрите TrustyWMS вживую</h2>
+    <p class="sub" style="margin-bottom:26px">Покажем сквозной поток: от заявки на приёмку до отгрузки FBS-волны с Честным Знаком.</p>
+    <a class="btn" href="mailto:hello@trustywms.ru?subject=Демо TrustyWMS">Запросить демо</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    TrustyWMS · 2026 · <a href="mailto:hello@trustywms.ru">hello@trustywms.ru</a><br>
+    Работает в Яндекс Облаке · trustywms.ru
+  </div>
+</footer>
+</body>
+</html>
